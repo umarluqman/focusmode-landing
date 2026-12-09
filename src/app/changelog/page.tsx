@@ -19,8 +19,37 @@ type Period = {
 
 const changes: Period[] = [
   {
+    date: "December 2026",
+    updates: [
+      {
+        version: "3.1.3",
+        title: "Unlimited breaks, v2 toggle and schedule fixes, incognito support",
+        imageSrc: [],
+        description: [
+          "Added an unlimited daily breaks option per group.",
+          "Added an off-group banner inside group settings with a Turn on button.",
+          "Fixed: group toggle switches now appear by default for users who upgraded from v2 unless turned off in Settings.",
+          "Fixed: schedules migrated from v2 now activate reliably, and enabling a schedule on an inactive group turns the group on.",
+          "Fixed: large site lists over 8 KB now sync across browsers, and v2 upgrades with large lists no longer hit Chrome sync quota errors.",
+          "Fixed: blocking now works in Chrome and Edge incognito windows.",
+          "Fixed: popup confirmation prompts now stay inside the popup instead of closing it.",
+          "Fixed: onboarding no longer gets stuck if saving your first group fails.",
+        ],
+      },
+    ],
+  },
+  {
     date: "November 2026",
     updates: [
+      {
+        version: "3.1.2",
+        title: "Hold to continue timing and Settings version fix",
+        imageSrc: [],
+        description: [
+          "Fixed: Hold to continue opens the site the moment the circle is full.",
+          "Fixed: Settings now shows the exact installed version.",
+        ],
+      },
       {
         version: "3.1.1",
         title: "License activation fix and a group toggle",
