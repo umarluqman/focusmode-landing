@@ -22,6 +22,15 @@ const changes: Period[] = [
     date: "December 2026",
     updates: [
       {
+        version: "3.1.4",
+        title: "Faster overlay breaks and local storage quota fix",
+        imageSrc: [],
+        description: [
+          "Fixed: taking a 5-minute break in overlay mode now opens the site right away instead of stalling behind usage tracking or failing when local storage fills up.",
+          "Fixed: overlay break buttons ignore duplicate clicks, prompt to reload the tab after an extension update, and prevent late page checks from re-showing the overlay.",
+        ],
+      },
+      {
         version: "3.1.3",
         title: "Unlimited breaks, v2 toggle and schedule fixes, incognito support",
         imageSrc: [],
