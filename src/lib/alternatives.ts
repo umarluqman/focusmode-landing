@@ -210,7 +210,7 @@ export const ALTERNATIVE_PAGES: AlternativePage[] = [
   {
     slug: "stayfocusd",
     name: "StayFocusd",
-    title: "StayFocusd Alternative: Schedules, Limits and a Pause in Chrome",
+    title: "StayFocusd Alternative for Chrome: Groups & Pauses",
     description:
       "A StayFocusd alternative for Chrome: groups with their own schedule or daily limit, a short pause instead of a block page, data kept on your device.",
     h1: "A StayFocusd alternative with groups and a gentler stop",
@@ -380,9 +380,9 @@ export const ALTERNATIVE_PAGES: AlternativePage[] = [
   {
     slug: "cold-turkey",
     name: "Cold Turkey",
-    title: "Cold Turkey Alternative for Chrome: A Pause, Not a Lock",
+    title: "Cold Turkey Blocker Alternative for Chrome (Free Limits)",
     description:
-      "A Cold Turkey alternative for Chrome: focusmode is a browser extension that pauses distracting sites instead of locking them. Free schedules and limits.",
+      "Looking for a gentler Cold Turkey Blocker alternative? FocusMode runs in Chrome with free schedules, daily limits, 7 mindful pauses, and one-time Pro.",
     h1: "A Cold Turkey alternative for when a lock is too much",
     intro:
       "Cold Turkey Blocker is the strict one. It's a desktop app for Windows and macOS that blocks sites, apps and even the whole computer, and once you lock a block it's built to be almost impossible to undo. focusmode sits at the other end: a browser extension that puts a short pause in front of a site and leaves the decision with you. If you need a block you truly can't get around, Cold Turkey is the better tool. If a lock that hard gets in your way, here's the gentler option.",

@@ -12,7 +12,14 @@ export function BlockSites() {
           </h2>
           <p className="mt-5 text-lg text-muted-foreground">
             Block the whole site or only the feed. Each guide has the exact rules and the options
-            you have without an extension.
+            you have without an extension, or read our full{" "}
+            <Link
+              href="/guides/how-to-block-websites-on-chrome/"
+              className="font-medium text-foreground underline underline-offset-4"
+            >
+              guide to blocking websites on Chrome
+            </Link>
+            .
           </p>
         </div>
         <ul className="mt-10 flex flex-wrap gap-2">

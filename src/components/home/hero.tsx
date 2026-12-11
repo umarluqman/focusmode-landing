@@ -13,16 +13,16 @@ export async function Hero() {
         <div className="max-w-xl animate-fade-up">
           <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1 text-xs font-medium text-muted-foreground">
             <span className="size-1.5 rounded-full bg-orange" />
-            Mindful website blocker for Chrome
+            FocusMode — Mindful website blocker for Chrome
           </p>
           <h1 className="text-[clamp(2.6rem,6.5vw,4.6rem)] leading-[0.98] tracking-[-0.03em]">
             A pause before the scroll.
           </h1>
           <p className="mt-6 max-w-[34rem] text-lg leading-relaxed text-muted-foreground">
-            focusmode is a website blocker that doesn&apos;t slam the door on
-            YouTube, Reddit or Instagram. It slows the moment down: a living
-            shader rises over the page, you take a breath, and then you decide.
-            Everything stays in your browser.
+            FocusMode is a mindful website blocker for Chrome that doesn&apos;t
+            slam the door on YouTube, Reddit or Instagram. It slows the moment
+            down: a living shader rises over the page, you take a breath, and
+            then you decide. Everything stays in your browser.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
             <StoreLink

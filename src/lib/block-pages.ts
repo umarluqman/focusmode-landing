@@ -19,9 +19,9 @@ export const BLOCK_PAGES: BlockPage[] = [
   {
     slug: "youtube-shorts",
     name: "YouTube Shorts",
-    title: "How to Block YouTube Shorts on Desktop (Keep the Rest of YouTube)",
+    title: "How to Block YouTube Shorts on Chrome (Keep Videos)",
     description:
-      "Block YouTube Shorts in Chrome without losing YouTube. One rule, youtube.com/shorts/*, pauses Shorts while tutorials and subscriptions stay open.",
+      "Block YouTube Shorts on Chrome with one rule (youtube.com/shorts/*) while keeping tutorials and subscriptions open. Free extension plus native tips.",
     h1: "How to block YouTube Shorts and keep the rest of YouTube",
     intro:
       "YouTube has no switch to turn Shorts off. On desktop you can hide the Shorts shelf for a while, but the Shorts tab, links from search and the endless swipe are still one click away. The fix is a path rule: block youtube.com/shorts/* and leave everything else on YouTube alone, so a tutorial or a channel you follow still opens instantly.",
@@ -66,7 +66,7 @@ export const BLOCK_PAGES: BlockPage[] = [
   {
     slug: "youtube",
     name: "YouTube",
-    title: "How to Block YouTube on Chrome (Without Locking Yourself Out)",
+    title: "How to Block YouTube on Chrome (Without Full Lockout)",
     description:
       "Block YouTube on Chrome during work hours, after a daily limit, or with a pause before every visit. Free extension, schedules, path rules and strict mode.",
     h1: "How to block YouTube on Chrome",
@@ -158,9 +158,9 @@ export const BLOCK_PAGES: BlockPage[] = [
   {
     slug: "instagram",
     name: "Instagram",
-    title: "How to Block Instagram and Reels on Desktop (Chrome)",
+    title: "How to Block Instagram & Reels on Chrome (Keep DMs)",
     description:
-      "Block Instagram on your computer, or only Reels and Explore. Keep DMs open, pause the feed, set a daily limit. Free Chrome extension.",
+      "Block Instagram on Chrome—or pause only Reels and Explore while keeping DMs open. Copy-paste rules, daily limits, and free no-account setup.",
     h1: "How to block Instagram on your computer",
     intro:
       "On a computer, Instagram has no daily limit and no way to hide Reels. If you mostly open it for messages, blocking the whole site is overkill. Pause the parts built for scrolling (Reels, Explore, the feed) and leave your inbox alone.",
@@ -347,9 +347,9 @@ export const BLOCK_PAGES: BlockPage[] = [
   {
     slug: "linkedin",
     name: "LinkedIn",
-    title: "How to Block the LinkedIn Feed (Keep Jobs and Messages)",
+    title: "Block LinkedIn Feed on Chrome (Keep Jobs & Messages)",
     description:
-      "Block the LinkedIn feed on Chrome and keep jobs, messages and profiles open. One rule, linkedin.com/feed*, plus a pause for the rest if you want it.",
+      "Block the LinkedIn feed on Chrome with one rule (linkedin.com/feed*) while keeping jobs, messages, and profiles open. Free extension plus native tips.",
     h1: "How to block the LinkedIn feed and keep the rest",
     intro:
       "You open LinkedIn to answer a recruiter or look up a person, and land on the feed. Blocking LinkedIn completely gets in the way of work, so pause only the feed: linkedin.com/feed*. Jobs, messages, profiles and company pages keep opening as usual.",
@@ -443,9 +443,9 @@ export const BLOCK_PAGES: BlockPage[] = [
   {
     slug: "tiktok",
     name: "TikTok",
-    title: "TikTok Blocker for Chrome: How to Block TikTok on Desktop",
+    title: "How to Block TikTok on Chrome (Free Desktop Blocker)",
     description:
-      "Block TikTok on your computer with a calm pause before the For You feed. Pause Explore and LIVE, keep messages, set a daily limit. Free extension.",
+      "Block TikTok on Chrome and desktop with a calm pause before the For You feed. Pause Explore and LIVE, keep messages, or set a daily limit. Free setup.",
     h1: "How to block TikTok on your computer",
     intro:
       "TikTok on a computer is the same For You feed as on your phone, on a bigger screen and next to your work. Unlike YouTube or LinkedIn, there isn't a useful part to keep and a feed to drop: the feed is TikTok. So the simplest setup is to pause tiktok.com and decide how much of it you want each day.",

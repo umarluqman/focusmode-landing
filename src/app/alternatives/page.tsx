@@ -3,15 +3,17 @@ import Link from "next/link";
 import { Footer } from "@/components/footer";
 import { StoreLink } from "@/components/store-link";
 import { ALTERNATIVE_PAGES, BLOCKERS } from "@/lib/alternatives";
+import { lowestPrice } from "@/lib/pricing";
 
-const title = "Best Website Blockers for Chrome in 2026, Compared";
+const title = "9 Best Website Blockers for Chrome in 2026 (Compared)";
 const description =
-  "BlockSite, StayFocusd, LeechBlock NG, Cold Turkey, Freedom, one sec, Opal and focusmode compared: platforms, apps vs sites, pricing model and privacy.";
+  "Compare 9 Chrome website blockers—BlockSite, StayFocusd, Cold Turkey, Freedom, LeechBlock, one sec, Opal, and FocusMode—by platforms, price, and privacy.";
 
 export const metadata: Metadata = {
   title: { absolute: title },
   description,
-  openGraph: { title, description, url: "./" },
+  openGraph: { title, description, url: "./", images: ["/og-image.jpg"] },
+  twitter: { title, description },
 };
 
 const PICKS = [
@@ -146,12 +148,25 @@ export default function AlternativesHub() {
           its own trigger: always, a schedule, or a daily limit. Rules can target a path, like
           youtube.com/shorts/*, and exceptions start with !. Strict mode gives you a hard stop for
           up to 15 minutes. Everything stays in your browser, with no account. It doesn&apos;t
-          block apps, and it doesn&apos;t run on phones.
+          block apps, and it doesn&apos;t run on phones. See{" "}
+          <Link
+            href="/pricing/"
+            className="font-medium text-foreground underline underline-offset-4"
+          >
+            Free vs lifetime Pro pricing
+          </Link>
+          .
         </p>
 
         <div className="mt-14 rounded-[20px] bg-primary p-8 text-center text-primary-foreground">
           <p className="text-2xl font-semibold">Try a pause instead of a wall.</p>
-          <p className="mt-2 opacity-80">Free forever for one group. Lifetime Pro if you want more.</p>
+          <p className="mt-2 opacity-80">
+            Free forever for one group.{" "}
+            <Link href="/pricing/" className="underline underline-offset-4 hover:opacity-100">
+              Lifetime Pro from ${lowestPrice()}
+            </Link>{" "}
+            if you want more.
+          </p>
           <StoreLink
             placement="alternatives"
             className="mt-6 inline-flex h-12 items-center justify-center rounded-full bg-orange px-7 text-[15px] font-semibold text-orange-foreground transition-colors hover:bg-orange/90"

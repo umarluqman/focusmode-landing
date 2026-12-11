@@ -4,11 +4,12 @@ import { Footer } from "@/components/footer";
 import { StoreLink } from "@/components/store-link";
 import { getBlockPage } from "@/lib/block-pages";
 
-const TITLE = "How to Stop Doomscrolling: A Practical Guide for Phone and Desktop";
+const TITLE = "How to Stop Doomscrolling: 4 Steps for Phone & Desktop";
 const DESCRIPTION =
-  "Practical ways to stop doomscrolling: notice the trigger, add friction, swap the habit, put news on a schedule, and set up your phone and browser.";
+  "Break the doomscrolling habit in 4 steps: spot triggers, add friction, swap the loop, and schedule news—plus phone and Chrome copy-paste rules.";
 const PAGE_URL = "https://focusmode.app/blog/how-to-stop-doomscrolling/";
 const PUBLISHED = "2026-11-16";
+const UPDATED = "2026-12-12";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -18,7 +19,7 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     url: "./",
     type: "article",
-    siteName: "focusmode",
+    siteName: "FocusMode",
     images: [{ url: "/og-image.jpg", width: 1200, height: 630 }],
   },
   twitter: {
@@ -35,13 +36,13 @@ const ARTICLE = {
   headline: TITLE,
   description: DESCRIPTION,
   datePublished: PUBLISHED,
-  dateModified: PUBLISHED,
+  dateModified: UPDATED,
   mainEntityOfPage: PAGE_URL,
   image: "https://focusmode.app/og-image.jpg",
-  author: { "@type": "Organization", name: "focusmode", url: "https://focusmode.app" },
+  author: { "@type": "Organization", name: "FocusMode", url: "https://focusmode.app/" },
   publisher: {
     "@type": "Organization",
-    name: "focusmode",
+    name: "FocusMode",
     logo: { "@type": "ImageObject", url: "https://focusmode.app/focusmode-logo.png" },
   },
 };
@@ -117,6 +118,31 @@ const FAQS = [
     q: "Why not just block the sites?",
     a: "A hard block works until you need the site once, then it gets switched off for good. A short pause keeps the site reachable but stops the automatic open, which is the part that turns into an hour.",
   },
+  {
+    q: "How can I stop doomscrolling on Chrome without blocking whole sites?",
+    a: "Use path-level rules in a mindful Chrome extension like FocusMode. For example, youtube.com/shorts/* pauses Shorts while keeping regular YouTube videos open, and instagram.com/reels/* pauses Reels while keeping direct messages reachable.",
+  },
+];
+
+const JSON_LD = [
+  ARTICLE,
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://focusmode.app/" },
+      { "@type": "ListItem", position: 2, name: "How to stop doomscrolling" },
+    ],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: FAQS.map(({ q, a }) => ({
+      "@type": "Question",
+      name: q,
+      acceptedAnswer: { "@type": "Answer", text: a },
+    })),
+  },
 ];
 
 const h2 = "mt-14 text-[clamp(1.6rem,3.5vw,2.2rem)] leading-tight";
@@ -128,7 +154,7 @@ export default function DoomscrollingPost() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(ARTICLE) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }}
       />
       <main id="main" className="container max-w-3xl py-12 lg:py-20">
         <p className="text-sm text-muted-foreground">
@@ -147,6 +173,11 @@ export default function DoomscrollingPost() {
 
         <div className="mt-8 rounded-[20px] border border-border bg-card p-6">
           <p className="text-sm font-semibold text-orange-ink">The short answer</p>
+          <p className="mt-2">
+            To stop doomscrolling, interrupt the automatic open with friction rather than willpower:
+            spot your triggers, add a brief pause before feeds, plan a replacement habit, and check
+            news on a set schedule.
+          </p>
           <ol className="mt-3 list-decimal space-y-1 pl-5">
             {SHORT_ANSWER.map((s) => (
               <li key={s}>{s}</li>
@@ -257,7 +288,19 @@ export default function DoomscrollingPost() {
           </table>
         </div>
         <p className="mt-3 text-sm text-muted-foreground">
-          Free covers one group of rules, which is enough for your worst feeds. No account needed.
+          Free covers one group of rules, which is enough for your worst feeds, with no account
+          needed. See{" "}
+          <Link href="/pricing/" className="underline underline-offset-4 hover:text-foreground">
+            Free vs lifetime Pro pricing
+          </Link>{" "}
+          or our{" "}
+          <Link
+            href="/guides/how-to-block-websites-on-chrome/"
+            className="underline underline-offset-4 hover:text-foreground"
+          >
+            guide to blocking websites on Chrome
+          </Link>
+          .
         </p>
 
         <h2 className={h2}>When it&apos;s more than a habit</h2>

@@ -4,11 +4,29 @@ import { Footer } from "@/components/footer";
 import { JsonLd } from "@/components/json-ld";
 import { Faq } from "@/components/home/faq";
 import { Pricing } from "@/components/home/pricing";
-import { browsersLabel, isSaleActive, TIERS } from "@/lib/pricing";
+import { isSaleActive, lowestPrice, TIERS } from "@/lib/pricing";
+
+const minPrice = lowestPrice();
+const maxPrice = Math.max(...TIERS.map((t) => t.price));
+const tierList = TIERS.map((t) => `${t.name} $${t.price}`).join(", ");
+const title = `FocusMode Pricing: Free Plan & One-Time Pro ($${minPrice}–$${maxPrice})`;
+const description = `Start free with 1 focus group, schedules, limits, and strict mode. Upgrade once for lifetime Pro: ${tierList}. No subscription.`;
 
 export const metadata: Metadata = {
-  title: "Pricing: Free Website Blocker, Lifetime Pro (No Subscription)",
-  description: `focusmode is free for one focus group. Pro is a one-time payment: ${TIERS.map((t) => `${t.name} $${t.price} (${browsersLabel(t).toLowerCase()})`).join(", ")}.`,
+  title: { absolute: title },
+  description,
+  openGraph: {
+    title,
+    description,
+    url: "./",
+    images: [{ url: "/og-image.jpg", width: 1200, height: 630 }],
+  },
+  twitter: {
+    title,
+    description,
+    card: "summary_large_image",
+    images: ["/og-image.jpg"],
+  },
 };
 
 export default function PricingPage() {

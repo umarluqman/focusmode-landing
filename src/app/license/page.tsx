@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "Find my license key",
   description:
     "Get your focusmode Pro license key emailed to you again, including free lifetime keys for v2 Pro customers.",
+  robots: { index: false, follow: false },
 };
 
 export default function LicensePage() {

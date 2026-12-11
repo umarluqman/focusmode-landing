@@ -5,6 +5,7 @@ import { Footer } from "@/components/footer";
 import { PageJsonLd } from "@/components/json-ld";
 import { StoreLink } from "@/components/store-link";
 import { ALTERNATIVE_PAGES, getAlternativePage } from "@/lib/alternatives";
+import { lowestPrice } from "@/lib/pricing";
 
 export const dynamicParams = false;
 
@@ -16,7 +17,8 @@ export function generateMetadata({ params }: { params: { tool: string } }): Meta
   return {
     title: { absolute: page.title },
     description: page.description,
-    openGraph: { title: page.title, description: page.description, url: "./" },
+    openGraph: { title: page.title, description: page.description, url: "./", images: ["/og-image.jpg"] },
+    twitter: { title: page.title, description: page.description },
   };
 }
 
@@ -116,6 +118,20 @@ export default function AlternativePage({ params }: { params: { tool: string } }
             <li key={step}>{step}</li>
           ))}
         </ol>
+        <p className="mt-4 text-sm text-muted-foreground">
+          Comparing built-in options too? Read{" "}
+          <Link
+            href="/guides/how-to-block-websites-on-chrome/"
+            className="font-medium text-foreground underline underline-offset-4"
+          >
+            how to block websites on Chrome
+          </Link>{" "}
+          or view{" "}
+          <Link href="/pricing/" className="font-medium text-foreground underline underline-offset-4">
+            Free and one-time Pro pricing
+          </Link>
+          .
+        </p>
 
         <h2 className={h2}>Questions</h2>
         <div className="mt-4 divide-y divide-border border-y border-border">
@@ -129,7 +145,13 @@ export default function AlternativePage({ params }: { params: { tool: string } }
 
         <div className="mt-14 rounded-[20px] bg-primary p-8 text-center text-primary-foreground">
           <p className="text-2xl font-semibold">Try focusmode next to {page.name}.</p>
-          <p className="mt-2 opacity-80">Free forever for one group. Lifetime Pro if you want more.</p>
+          <p className="mt-2 opacity-80">
+            Free forever for one group.{" "}
+            <Link href="/pricing/" className="underline underline-offset-4 hover:opacity-100">
+              Lifetime Pro from ${lowestPrice()}
+            </Link>{" "}
+            if you want more.
+          </p>
           <StoreLink
             placement={cta}
             className="mt-6 inline-flex h-12 items-center justify-center rounded-full bg-orange px-7 text-[15px] font-semibold text-orange-foreground transition-colors hover:bg-orange/90"

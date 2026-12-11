@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { cn } from "@/lib/utils";
 import {
   browsersLabel,
@@ -137,6 +138,13 @@ export function Pricing({
           Pro keys work with focusmode 3.0 and later. On an older version?
           Update it from chrome://extensions before you activate.
         </p>
+        {Heading === "h2" && (
+          <p className="mt-3 text-sm">
+            <Link href="/pricing/" className="font-semibold text-foreground underline underline-offset-4">
+              See full Free vs Pro pricing details
+            </Link>
+          </p>
+        )}
 
         <div className="mt-6 grid gap-6 rounded-[20px] border border-border p-6 lg:grid-cols-[1fr_1fr] lg:gap-12">
           <div>

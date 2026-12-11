@@ -1,0 +1,71 @@
+# FocusMode - Mindful Website Blocker for Chrome
+
+> FocusMode is a local-first website blocker extension for Chrome (also works on Edge, Brave, and Arc via the Chrome Web Store; current version 3.1.3) that replaces hard blocks with 7 calming friction pauses, path-level URL rules, per-group schedules and daily limits, counted breaks, and strict mode — with zero tracking and no account required.
+
+## Core Differentiators
+
+- **7 Mindful Friction Interventions**: Rotated within each focus group so the pause does not turn into a reflex. Free includes 6 of 7 interventions; Breathing Exercise is Pro.
+  1. **Shader Light**: 23 live GPU shader scenes across Dither, Paper, Liquid, Marble, and Fluid families (Dither family free; full 23-scene gallery Pro).
+  2. **Texture Field**: Animated pattern overlay (9 patterns, 4 palettes).
+  3. **Breathing Exercise** (Pro): Guided breathing before you continue (4-7-8, 5-0-5, 7-1-1, and box patterns).
+  4. **Hold to Continue**: Press and hold before continuing to the site.
+  5. **Slide to Continue**: A panel slides over the page and back while the timer runs.
+  6. **Pixel Animation**: Pixel blocks fill the screen before you decide.
+  7. **Instant Block**: A calm stop with one question and no timer.
+- **Path-Level URL Rules & Exceptions**: Pause distracting feeds without blocking whole sites, or use allow-only groups. Examples:
+  - `youtube.com/shorts/*` pauses YouTube Shorts while regular videos stay open.
+  - `instagram.com/reels/*` and `!instagram.com/direct/*` pause Reels while keeping direct messages open.
+  - `*.reddit.com` with `!*reddit.com/r/*/comments/*` keeps individual threads from search open.
+  - `linkedin.com/feed*` pauses the LinkedIn feed while keeping jobs and messages open.
+- **Site Groups, Schedules, Daily Limits & Breaks**: Organize sites into groups with per-group triggers (always on, weekly schedules, or daily time limits), counted daily breaks (5-minute breaks free; longer or custom break lengths Pro), optional escalation (doubles pause duration up to 30 seconds and removes Instant Block when break limits are exceeded), streaks, strict mode (1, 5, 10, or 15 minutes with no breaks and no editing), JSON backup export/import, and local usage analytics (Pro, 7/30/90-day ranges).
+- **Local-First Privacy**: Zero tracking, no analytics SDK, and no account required. Groups, schedules, usage stats, and streaks remain in the browser; the only server request is an optional Pro license validation check sending the key, a random install ID, and browser name.
+
+## Pricing (No Subscription)
+
+- **Free ($0 forever)**: 1 focus group, 6 of 7 interventions, Dither shaders, schedules and daily time limits, block lists and allow-only groups, strict mode, 5-minute breaks, streaks, break escalation, and JSON backup export/import.
+- **Pro (one-time lifetime payment)**: Includes unlimited focus groups, Breathing Exercise intervention, full 23-scene shader gallery, longer/custom break lengths, usage analytics, every future update, and a 14-day full refund via hey@focusmode.app.
+  - **Personal**: $20 one-time (1 browser profile)
+  - **Plus**: $30 one-time (3 browser profiles)
+  - **Unlimited**: $45 one-time (unlimited browser profiles)
+
+## Core Pages
+
+- [Home](https://focusmode.app/): Product overview, interactive breathing pause and shader demos, features, and FAQ.
+- [Pricing](https://focusmode.app/pricing/): Free tier vs one-time lifetime Pro tiers ($20 / $30 / $45) and v2 Pro key lookup.
+- [FAQ](https://focusmode.app/faq/): Answers on privacy, free features, lifetime Pro, browser seats, strict mode, and path rules.
+- [Changelog](https://focusmode.app/changelog/): Release history through v3.1.3.
+- [Privacy Policy](https://focusmode.app/privacy-policy/): Details on local browser storage and zero-tracking policy.
+- [Chrome Web Store](https://chromewebstore.google.com/detail/focus-mode-stay-focused-b/ollmdedpknmlcdmpehclmgbogpifahdc): Official FocusMode extension listing for Chrome, Edge, Brave, and Arc.
+
+## Guides & Articles
+
+- [How to Block Websites on Chrome](https://focusmode.app/guides/how-to-block-websites-on-chrome/): Step-by-step comparison of Family Link, Chrome URLBlocklist policy, hosts file, router/DNS, and FocusMode.
+- [How to Stop Doomscrolling](https://focusmode.app/blog/how-to-stop-doomscrolling/): Practical 4-step guide for phone and desktop with copy-paste Chrome rules.
+
+## Site-Specific Blocking Guides (/block/*)
+
+- [All Site Guides](https://focusmode.app/block/): Hub of copy-paste Chrome rules and non-extension methods.
+- [Block YouTube Shorts](https://focusmode.app/block/youtube-shorts/)
+- [Block YouTube](https://focusmode.app/block/youtube/)
+- [Block Reddit](https://focusmode.app/block/reddit/)
+- [Block Instagram & Reels](https://focusmode.app/block/instagram/)
+- [Block Facebook](https://focusmode.app/block/facebook/)
+- [Block X (Twitter)](https://focusmode.app/block/x-twitter/)
+- [Block Netflix](https://focusmode.app/block/netflix/)
+- [Block LinkedIn Feed](https://focusmode.app/block/linkedin/)
+- [Block Amazon](https://focusmode.app/block/amazon/)
+- [Block TikTok](https://focusmode.app/block/tiktok/)
+
+## Website Blocker Comparisons (/alternatives/*)
+
+- [Compare Website Blockers for Chrome](https://focusmode.app/alternatives/): Comparison across 9 Chrome and cross-platform blockers.
+- [BlockSite Alternative](https://focusmode.app/alternatives/blocksite/)
+- [StayFocusd Alternative](https://focusmode.app/alternatives/stayfocusd/)
+- [Freedom Alternative](https://focusmode.app/alternatives/freedom/)
+- [Cold Turkey Blocker Alternative](https://focusmode.app/alternatives/cold-turkey/)
+- [LeechBlock NG Alternative](https://focusmode.app/alternatives/leechblock/)
+- [one sec Alternative](https://focusmode.app/alternatives/one-sec/)
+
+## Support
+
+- Email: hey@focusmode.app
