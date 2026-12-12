@@ -4,17 +4,31 @@ import { Footer } from "@/components/footer";
 import { StoreLink } from "@/components/store-link";
 import { BLOCK_PAGES } from "@/lib/block-pages";
 
-const title = "How to Block Websites on Chrome: 6 Ways That Work";
+const title = "How to Block Websites on Chrome: 6 Free Ways (2026)";
 const description =
-  "Block websites on Chrome with Family Link, a Chrome policy, the hosts file, DNS or an extension. What each blocks, and how to block only part of a site.";
+  "Step-by-step guide to blocking websites on Chrome—with or without extensions. Compare Family Link, Chrome policy, hosts file, DNS, and copy-paste rules.";
+const PAGE_URL = "https://focusmode.app/guides/how-to-block-websites-on-chrome/";
 const PUBLISHED = "2026-11-16";
+const UPDATED = "2026-12-12";
 const CTA = "guide_block_websites_chrome";
 
 export const metadata: Metadata = {
   title: { absolute: title },
   description,
-  openGraph: { title, description, url: "./", type: "article", images: ["/og-image.jpg"] },
-  twitter: { title, description },
+  openGraph: {
+    title,
+    description,
+    url: "./",
+    type: "article",
+    siteName: "FocusMode",
+    images: [{ url: "/og-image.jpg", width: 1200, height: 630 }],
+  },
+  twitter: {
+    title,
+    description,
+    card: "summary_large_image",
+    images: ["/og-image.jpg"],
+  },
 };
 
 const h2 = "mt-14 text-[clamp(1.6rem,3.5vw,2.2rem)] leading-tight";
@@ -45,24 +59,67 @@ const STEPS = [
   "For a hard stop, turn on strict mode for 1, 5, 10 or 15 minutes. No breaks, and groups can't be switched off or edited until it ends.",
 ];
 
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Article",
-  headline: "How to block websites on Chrome",
-  description,
-  datePublished: PUBLISHED,
-  dateModified: PUBLISHED,
-  mainEntityOfPage: "https://focusmode.app/guides/how-to-block-websites-on-chrome/",
-  author: { "@type": "Organization", name: "focusmode", url: "https://focusmode.app/" },
-  publisher: { "@type": "Organization", name: "focusmode", url: "https://focusmode.app/" },
-};
+const FAQS = [
+  {
+    q: "Does Google Chrome have a built-in website blocker?",
+    a: "No. Chrome has no built-in setting to block websites on a normal personal profile. You need Family Link for a supervised child account, a Chrome URLBlocklist policy, the system hosts file, a router or DNS filter, or a blocking extension.",
+  },
+  {
+    q: "How do I block only part of a website on Chrome?",
+    a: "Use a Chrome extension that supports path rules, or Chrome's URLBlocklist policy. With FocusMode, adding youtube.com/shorts/* pauses Shorts while regular YouTube videos stay open, and rules starting with ! let specific paths through.",
+  },
+  {
+    q: "Do Chrome website blocker extensions work in Incognito mode?",
+    a: "Not by default. Open chrome://extensions, click Details on the blocker extension, and turn on Allow in Incognito so blocked sites are covered in private windows too.",
+  },
+  {
+    q: "What is the best free way to block distracting sites on Chrome?",
+    a: "For schedules, daily time limits, and partial-site blocking without editing system files, a free Chrome extension is the fastest option. FocusMode's free tier includes 1 focus group with schedules, daily time limits, strict mode, and 6 mindful pause interventions, with no account required.",
+  },
+];
+
+const JSON_LD = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: title,
+    description,
+    image: "https://focusmode.app/og-image.jpg",
+    datePublished: PUBLISHED,
+    dateModified: UPDATED,
+    mainEntityOfPage: PAGE_URL,
+    author: { "@type": "Organization", name: "FocusMode", url: "https://focusmode.app/" },
+    publisher: {
+      "@type": "Organization",
+      name: "FocusMode",
+      logo: { "@type": "ImageObject", url: "https://focusmode.app/focusmode-logo.png" },
+    },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://focusmode.app/" },
+      { "@type": "ListItem", position: 2, name: "How to block websites on Chrome" },
+    ],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: FAQS.map(({ q, a }) => ({
+      "@type": "Question",
+      name: q,
+      acceptedAnswer: { "@type": "Answer", text: a },
+    })),
+  },
+];
 
 export default function BlockWebsitesOnChromeGuide() {
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }}
       />
       <main id="main" className="container max-w-3xl py-12 lg:py-20">
         <p className="text-sm text-muted-foreground">Guide</p>
@@ -79,9 +136,11 @@ export default function BlockWebsitesOnChromeGuide() {
         <div className="mt-8 rounded-[20px] border border-border bg-card p-6">
           <p className="text-sm font-semibold text-orange-ink">The short answer</p>
           <p className="mt-2">
-            For a child&apos;s account, use Family Link. To lock down a whole computer, use a Chrome
-            policy. To block distractions for yourself, use an extension: it can block a page or a
-            path, follow a schedule and give you a daily allowance.
+            Chrome has no built-in site blocker for your own profile. For a child&apos;s account, use
+            Family Link. To lock down a whole computer, use a Chrome policy or the hosts file. To
+            block distractions for yourself with schedules, daily limits, or path rules like{" "}
+            <code className={code}>youtube.com/shorts/*</code>, use a Chrome extension such as
+            FocusMode.
           </p>
         </div>
 
@@ -217,9 +276,22 @@ export default function BlockWebsitesOnChromeGuide() {
           ))}
         </ol>
         <p className="mt-6 text-muted-foreground">
-          Free includes one group with schedules, time limits and strict mode. Pro is a one-time
-          payment for unlimited groups. Your sites and stats stay in your browser.
+          Free includes one group with schedules, time limits and strict mode.{" "}
+          <Link href="/pricing/" className="font-semibold text-foreground underline underline-offset-4">
+            Pro is a one-time payment
+          </Link>{" "}
+          for unlimited groups. Your sites and stats stay in your browser.
         </p>
+
+        <h2 className={h2}>Questions</h2>
+        <div className="mt-4 divide-y divide-border border-y border-border">
+          {FAQS.map(({ q, a }) => (
+            <div key={q} className="py-5">
+              <h3 className="text-[17px] font-semibold">{q}</h3>
+              <p className="mt-1 text-muted-foreground">{a}</p>
+            </div>
+          ))}
+        </div>
 
         <div className="mt-14 rounded-[20px] bg-primary p-8 text-center text-primary-foreground">
           <p className="text-2xl font-semibold">Block the sites that eat your day.</p>
@@ -249,6 +321,14 @@ export default function BlockWebsitesOnChromeGuide() {
               className="inline-flex h-9 items-center rounded-full border border-border px-4 text-sm hover:bg-secondary"
             >
               All sites
+            </Link>
+          </li>
+          <li>
+            <Link
+              href="/alternatives/"
+              className="inline-flex h-9 items-center rounded-full border border-border px-4 text-sm hover:bg-secondary"
+            >
+              Compare website blockers
             </Link>
           </li>
         </ul>

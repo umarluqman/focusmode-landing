@@ -4,7 +4,7 @@ import { Footer } from "@/components/footer";
 import { BLOCK_PAGES } from "@/lib/block-pages";
 
 export const metadata: Metadata = {
-  title: "Block a Website on Chrome: YouTube, Reddit, Instagram, X and More",
+  title: "Block Specific Websites on Chrome: 10 Guides",
   description:
     "Step-by-step guides to block the sites that eat your day on Chrome, with rules you can copy. Block a whole site or just the feed.",
 };
@@ -20,6 +20,20 @@ export default function BlockHub() {
           Guides for the sites people block most, with focusmode rules you can copy and the
           options you have without an extension. Block the whole site, or only the feed that
           pulls you in.
+        </p>
+        <p className="mt-4 text-sm text-muted-foreground">
+          Want a full walkthrough of Chrome&apos;s built-in options first? Read{" "}
+          <Link
+            href="/guides/how-to-block-websites-on-chrome/"
+            className="font-medium text-foreground underline underline-offset-4"
+          >
+            how to block websites on Chrome
+          </Link>
+          , or compare{" "}
+          <Link href="/pricing/" className="font-medium text-foreground underline underline-offset-4">
+            Free and one-time Pro plans
+          </Link>
+          .
         </p>
         <ul className="mt-10 divide-y divide-border border-y border-border">
           {BLOCK_PAGES.map((p) => (

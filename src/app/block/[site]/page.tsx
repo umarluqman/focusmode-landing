@@ -5,7 +5,7 @@ import { Footer } from "@/components/footer";
 import { PageJsonLd } from "@/components/json-ld";
 import { BLOCK_PAGES, getBlockPage } from "@/lib/block-pages";
 import { StoreLink } from "@/components/store-link";
-import { storeUrl } from "@/lib/pricing";
+import { lowestPrice, storeUrl } from "@/lib/pricing";
 
 export const dynamicParams = false;
 
@@ -134,6 +134,17 @@ export default function BlockSitePage({ params }: { params: { site: string } }) 
             </div>
           ))}
         </div>
+        <p className="mt-4 text-sm text-muted-foreground">
+          For step-by-step setup of Chrome&apos;s built-in options (Family Link, Chrome policy,
+          hosts file, and DNS), see our full{" "}
+          <Link
+            href="/guides/how-to-block-websites-on-chrome/"
+            className="font-medium text-foreground underline underline-offset-4"
+          >
+            guide to blocking websites on Chrome
+          </Link>
+          .
+        </p>
 
         <h2 className="mt-14 text-[clamp(1.6rem,3.5vw,2.2rem)] leading-tight">
           Why a pause works better than a wall
@@ -152,7 +163,13 @@ export default function BlockSitePage({ params }: { params: { site: string } }) 
 
         <div className="mt-14 rounded-[20px] bg-primary p-8 text-center text-primary-foreground">
           <p className="text-2xl font-semibold">Try the pause on {page.name}.</p>
-          <p className="mt-2 opacity-80">Free forever for one group. Lifetime Pro if you want more.</p>
+          <p className="mt-2 opacity-80">
+            Free forever for one group.{" "}
+            <Link href="/pricing/" className="underline underline-offset-4 hover:opacity-100">
+              Lifetime Pro from ${lowestPrice()}
+            </Link>{" "}
+            if you want more.
+          </p>
           <StoreLink
             placement={cta}
             className="mt-6 inline-flex h-12 items-center justify-center rounded-full bg-orange px-7 text-[15px] font-semibold text-orange-foreground transition-colors hover:bg-orange/90"
@@ -171,6 +188,14 @@ export default function BlockSitePage({ params }: { params: { site: string } }) 
               </Link>
             </li>
           ))}
+          <li>
+            <Link
+              href="/guides/how-to-block-websites-on-chrome/"
+              className="inline-flex h-9 items-center rounded-full border border-border px-4 text-sm hover:bg-secondary"
+            >
+              Full Chrome blocking guide
+            </Link>
+          </li>
         </ul>
       </main>
       <Footer />

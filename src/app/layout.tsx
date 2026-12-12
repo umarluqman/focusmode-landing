@@ -14,13 +14,13 @@ const inter = Inter({
 });
 
 const description =
-  "Free Chrome website blocker that pauses distracting sites instead of walling them off. Schedules, limits, 7 interventions. Pay once for Pro.";
+  "FocusMode is a free mindful website blocker for Chrome. Pause distracting sites with 7 interventions, schedules, path rules, and one-time Pro.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://focusmode.app"),
   title: {
-    default: "focusmode: Mindful Website Blocker for Chrome",
-    template: "%s | focusmode",
+    default: "FocusMode - Mindful Website Blocker for Chrome",
+    template: "%s | FocusMode",
   },
   description,
   alternates: { canonical: "./" },
@@ -33,16 +33,16 @@ export const metadata: Metadata = {
   },
   manifest: "/site.webmanifest",
   openGraph: {
-    title: "focusmode: a pause before the scroll",
+    title: "FocusMode - Mindful Website Blocker for Chrome",
     description,
     url: "./",
-    siteName: "focusmode",
+    siteName: "FocusMode",
     locale: "en_US",
     type: "website",
     images: [{ url: "/og-image.jpg", width: 1200, height: 630 }],
   },
   twitter: {
-    title: "focusmode: a pause before the scroll",
+    title: "FocusMode - Mindful Website Blocker for Chrome",
     description,
     card: "summary_large_image",
     images: ["/og-image.jpg"],
