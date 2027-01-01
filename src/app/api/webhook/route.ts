@@ -4,9 +4,8 @@ import type Stripe from "stripe";
 import { stripe } from "@/lib/stripe";
 import { issueKey } from "@/lib/license";
 
-const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET;
-
 export async function POST(req: NextRequest) {
+  const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET;
   const body = await req.text();
   const sig = req.headers.get("stripe-signature");
 
@@ -21,7 +20,7 @@ export async function POST(req: NextRequest) {
   let event: Stripe.Event;
 
   try {
-    event = stripe.webhooks.constructEvent(body, sig, webhookSecret);
+    event = await stripe.webhooks.constructEventAsync(body, sig, webhookSecret);
   } catch (err: unknown) {
     const error = err as Stripe.errors.StripeError;
     console.error(`Webhook Error: ${error.message}`);

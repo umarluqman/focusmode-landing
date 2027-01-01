@@ -43,3 +43,6 @@ public/_next-video
 *.sql
 !prisma/migrations/**/*.sql
 .env*
+/dist/
+.vinext/
+.cloudflare/

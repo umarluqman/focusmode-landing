@@ -2,14 +2,14 @@
 
 Status: planned 2026-11-16. Waiting for extension 3.0 approval on the Chrome Web Store (CWS).
 Research: OpenSEO project `focusmode.app`, research log 2026-11-16 (~604 credits).
-Hosting: AWS Amplify.
+Hosting: Cloudflare Workers (via vinext).
 
 ## TODO now (Black Friday starts at launch)
 
 After CWS approval:
-- [ ] Amplify console → Environment variables: set `STRIPE_PRICE_PERSONAL`, `STRIPE_PRICE_PLUS`, `STRIPE_PRICE_UNLIMITED` (live price ids), `RESEND_API_KEY`, `RESEND_FROM_EMAIL`. `amplify.yml` already echoes them into `.env`.
+- [ ] Cloudflare Workers secrets (`cloudflare.config.ts`): set `DATABASE_URL`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `STRIPE_PRICE_PERSONAL`, `STRIPE_PRICE_PLUS`, `STRIPE_PRICE_UNLIMITED`, `RESEND_API_KEY`, `RESEND_FROM_EMAIL`.
 - [ ] Run `scripts/setup-stripe.sh` for live mode (needs `sk_live_` key from dashboard.stripe.com/apikeys): creates products, prices, `BRIGHTFRIDAY` coupon + promo code.
-- [ ] Redeploy on Amplify.
+- [ ] Deploy with `pnpm run deploy:vinext`.
 - [ ] Test checkout in live: promo field accepts `BRIGHTFRIDAY`, 50% off, refund after.
 - [ ] Edge: once the Edge Add-ons listing is live, set `EDGE_STORE_URL` in `src/lib/pricing.ts`. Edge visitors then get an "Add to Edge" button; Edge copy is already on (it installs from CWS today).
 - [ ] Before publishing the new pages, click through and confirm these site settings exist as described (fix copy in `src/lib/block-pages.ts` if not): Netflix Account → Profiles → Playback settings (autoplay) + Profile Lock; Amazon turn off 1-Click + `/your-orders/` path; TikTok web screen time setting location; Facebook Feeds tab and "Watch" vs "Video" tab name.
@@ -36,7 +36,7 @@ Baseline (OpenSEO, US): 84 organic visits/mo, 27 keywords (all brand variants), 
 
 ## Open questions (answer before Phase 1)
 
-1. **Hosting:** Amplify. The www→apex redirect and analytics go there.
+1. **Hosting:** Cloudflare Workers. The www→apex redirect and analytics go there.
 2. **v2 "Upgrade" link:** what URL does the v2 extension open? If it is `/pro`, v2 users land on v3 pricing.
 3. **Free tier downgrade:** does v3 Free remove anything v2 free users had? If yes, expect 1-star reviews. Decide the messaging.
 4. **Partnership page:** still active? If not, delete it; if yes, noindex it.
@@ -49,7 +49,7 @@ Baseline (OpenSEO, US): 84 organic visits/mo, 27 keywords (all brand variants), 
 
 Done: 0.2 a–f (self-canonicals; `/pro` → `/pricing/` 308 with `/pro/success/` still 200; sitemap with trailing slashes + fixed dates, `/whats-new/` added; `aggregateRating` removed; FAQPage only on `/faq/`; `sameAs` AlternativeTo/SaaSHub; titles for pricing/faq/privacy; meta description 138 chars). 0.3 hero eyebrow + hero copy + home FAQ link + "Works in Chrome, Edge, Brave and Arc" + mobile line. 0.4 b (UTM via `storeUrl()` on header/hero/pricing/closing CTA), d (Stripe `source` = page path, checkout cancel → `/pricing/`), e (pay once / refund / local-first line), i. Also fixed a lint error in `see-it.tsx` that broke `next build`.
 
-Round 2 (answers: Amplify, partnership inactive, v2 Upgrade opens pricing): www→apex 308 in `next.config.mjs` (also turn on Amplify console's www redirect, it's one hop shorter); `/partnership` deleted + redirects to `/`; section H2s carry "website blocker", "7 ways to pause", "schedules and time limits", "private site blocker"; `/block/` hub + `/block/{youtube-shorts,youtube,reddit,instagram}/` built from `src/lib/block-pages.ts` (all 20 rules tested against the v3 matcher in `focusmode-wxt/lib/blocking.ts`), linked from the footer and in the sitemap; OpenSEO context saved.
+Round 2 (answers: partnership inactive, v2 Upgrade opens pricing): www→apex 308 in `next.config.mjs`; `/partnership` deleted + redirects to `/`; section H2s carry "website blocker", "7 ways to pause", "schedules and time limits", "private site blocker"; `/block/` hub + `/block/{youtube-shorts,youtube,reddit,instagram}/` built from `src/lib/block-pages.ts` (all 20 rules tested against the v3 matcher in `focusmode-wxt/lib/blocking.ts`), linked from the footer and in the sitemap; OpenSEO context saved.
 
 Still open: analytics tool (0.4 c). Extension: background only checks URLs on `webNavigation.onCommitted` and `tabs.onUpdated` status `complete`; test whether a Short opened from the YouTube home page (in-page navigation) gets paused. If not, add a `webNavigation.onHistoryStateUpdated` listener in 3.0.1.
 
@@ -151,7 +151,7 @@ Everywhere: "focusmode – Mindful Website Blocker for Chrome" (8+ CWS extension
    - `/pro` → 301 `/pricing/`; `/pro/success/` → 200.
    - `/sitemap.xml`, `/robots.txt` → 200; every sitemap URL → 200 (no 308).
    - `https://www.focusmode.app` → 301 apex.
-   - Unknown URL → real 404 (check Amplify `customRules` doesn't turn 404 into 200).
+   - Unknown URL → real 404.
    - Test purchase end-to-end with a real card, refund it.
 5. Submit CWS listing update (title, descriptions, screenshots, video).
 6. Google Search Console: verify domain, submit sitemap, request indexing for `/`, `/pricing/`, `/faq/`. Connect GSC in OpenSEO.
@@ -197,9 +197,9 @@ Everywhere: "focusmode – Mindful Website Blocker for Chrome" (8+ CWS extension
 
 Sale window: starts at launch (`SALE.start` is 2026-11-16, so it is live from the first deploy) to 2026-12-15 23:59 PT (`SALE` in `src/lib/pricing.ts`).
 
-### 1. Env vars on Amplify (Hosting → Environment variables)
+### 1. Secrets on Cloudflare Workers (`cloudflare.config.ts`)
 
-Every var must also be echoed into `.env` in `amplify.yml`, or the server never sees it.
+Upload every secret with `cf` before deploying the Worker.
 
 | Var | Value |
 |---|---|
@@ -216,7 +216,7 @@ One 50%-off promo code `BRIGHTFRIDAY` for all tiers: $20→$10, $30→$15, $45�
 
 ### 2. Database migration
 
-`pnpm build` runs `prisma migrate deploy`, so an Amplify deploy applies pending migrations. Before deploying, check what is pending:
+Run `prisma migrate deploy` before deploying when schema changes are pending. Before deploying, check what is pending:
 
 ```sh
 DATABASE_URL=<neon> npx prisma migrate status
@@ -237,7 +237,7 @@ npx tsx --env-file=.env scripts/create-stripe-products.ts          # dry run (re
 npx tsx --env-file=.env scripts/create-stripe-products.ts --apply  # creates them
 ```
 
-This is idempotent: prices are matched by `lookup_key`, the coupon by id, the promo code by code. Prices carry metadata `{tier, max_activations}`. Copy the printed env lines to Amplify. Use live keys for prod.
+This is idempotent: prices are matched by `lookup_key`, the coupon by id, the promo code by code. Prices carry metadata `{tier, max_activations}`. Upload the printed env lines as Cloudflare Worker secrets. Use live keys for prod.
 
 Webhook endpoint `https://focusmode.app/api/webhook/` events:
 `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `customer.subscription.deleted`, `charge.refunded`, `charge.dispute.created`.
@@ -301,7 +301,7 @@ Do a full test-mode purchase locally with card `4242 4242 4242 4242`, then refun
 
 ### 6. Rollback
 
-- **Code:** redeploy the previous Amplify build. Old code ignores the new columns and table, and old extension builds keep sending `{key}`, which still works.
+- **Code:** roll back to the previous Cloudflare Worker version. Old code ignores the new columns and table, and old extension builds keep sending `{key}`, which still works.
 - **Migration:** leave it in place, since it is additive. If you must drop it:
   ```sql
   DROP TABLE license_activations;

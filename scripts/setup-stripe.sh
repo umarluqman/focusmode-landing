@@ -243,14 +243,12 @@ products_apply_stage() {
   pause
 }
 
-amplify_env_stage() {
+cloudflare_env_stage() {
   local name
-  stage "Amplify: set Stripe vars on production"
-  open_url "https://console.aws.amazon.com/amplify/apps"
-  step "focusmode app → Hosting → Environment variables → Manage variables."
-  step "Set these (values are in $ENV_FILE):"
+  stage "Cloudflare Workers: set Stripe secrets on production"
+  step "Upload these secrets with 'cf' (values are in $ENV_FILE):"
   for name in "${STRIPE_VARS[@]}"; do note "  $name"; done
-  step "Redeploy the branch. amplify.yml writes them into .env at build time."
+  step "Deploy with 'pnpm run deploy:vinext'."
   pause
 }
 
@@ -281,7 +279,7 @@ step "Open http://localhost:3000/pro (your dev port), buy each tier with 4242 42
 step "Check: license key email arrives, browser count matches the tier."
 confirm "Did all three tiers work?" || { warn "Fix before going live. Re-run this script anytime."; exit 1; }
 
-# ── Live mode → .env.stripe-live.local + Amplify ──
+# ── Live mode → .env.stripe-live.local + Cloudflare Workers ──
 ENV_FILE="$LIVE_ENV_FILE"
 stripe_key_stage live
 products_dry_stage live
@@ -296,7 +294,7 @@ ask_secret STRIPE_WEBHOOK_SECRET "Paste the live signing secret:"
 write_env STRIPE_WEBHOOK_SECRET "$STRIPE_WEBHOOK_SECRET"
 pause
 
-amplify_env_stage
+cloudflare_env_stage
 
 finish
 note "Live values are in $LIVE_ENV_FILE (gitignored)."

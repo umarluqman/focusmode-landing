@@ -12,7 +12,7 @@
 - **Category**: Browser extension / website blocker / digital wellness
 - **Browsers**: Chrome. Edge, Brave and Arc install it from the Chrome Web Store. Firefox build exists (`wxt build -b firefox`, MV2) but the AMO listing is not live yet (`FIREFOX_STORE_URL` is `null`), so don't link AMO or promise Firefox in copy.
 - **Pricing**: Free, plus Pro as a one-time payment from $20 (see section 5)
-- **Website**: https://focusmode.app (Next.js App Router, hosted on AWS Amplify)
+- **Website**: https://focusmode.app (Next.js App Router via vinext, hosted on Cloudflare Workers)
 - **Chrome Web Store**: `CHROME_STORE_URL` in `src/lib/pricing.ts`. Always link through `storeUrl(placement)` for UTM.
 - **Store stats**: never hardcode. Use `getCwsStats()` (`src/lib/cws.ts`, refreshed daily). Baseline on 2026-11-16: about 10k users, 4.6 stars from 323 ratings.
 - **Account**: none. No sign-up, no email needed to use it. (`/sign-in/` is a legacy page for v2 subscribers only.)

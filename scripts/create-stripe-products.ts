@@ -76,7 +76,7 @@ async function main() {
     console.log(`would create promo code ${SALE.code}`);
   }
 
-  console.log(`\nSet on Amplify:\n${env.join("\n")}`);
+  console.log(`\nSet as Cloudflare Worker secrets (cf workers secret put):\n${env.join("\n")}`);
 }
 
 main();

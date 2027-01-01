@@ -19,7 +19,6 @@ const nextConfig = {
     ],
   },
   optimizeFonts: true,
-  output: "standalone",
   trailingSlash: true,
   experimental: {
     esmExternals: "loose",
