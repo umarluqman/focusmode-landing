@@ -21,7 +21,7 @@ export const TIERS: Tier[] = [
     name: "Unlimited",
     browsers: null,
     price: 45,
-    blurb: "Every browser, every profile, the whole household.",
+    blurb: "Work + Personal Chrome profiles, laptop, desktop — every browser forever.",
   },
 ];
 
