@@ -19,6 +19,21 @@ type Period = {
 
 const changes: Period[] = [
   {
+    date: "January 2027",
+    updates: [
+      {
+        version: "3.1.6",
+        title: "7-day free Pro trial and cleaner upgrade flow",
+        imageSrc: [],
+        description: [
+          "Added a local 7-day Pro trial with no card required, available from onboarding, the upgrade sheet, Analytics, and Settings.",
+          "Added an in-popup upgrade sheet with contextual feature details and Personal/Unlimited lifetime pricing.",
+          "Simplified upgrade prompts across Home, Onboarding, Group settings, Quick actions, Analytics, Settings, and break selection.",
+        ],
+      },
+    ],
+  },
+  {
     date: "December 2026",
     updates: [
       {

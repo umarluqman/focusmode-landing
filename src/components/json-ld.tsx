@@ -61,7 +61,7 @@ export function JsonLd({ faq = false }: { faq?: boolean }) {
           priceCurrency: "USD",
           availability: "https://schema.org/InStock",
           url: "https://focusmode.app/pricing/",
-          ...(sale && { priceValidUntil: SALE.end.toISOString().slice(0, 10) }),
+          ...(sale && SALE.end && { priceValidUntil: SALE.end.toISOString().slice(0, 10) }),
         })),
       ],
     },

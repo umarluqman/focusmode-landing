@@ -4,7 +4,7 @@ import type Stripe from "stripe";
 import { Resend } from "resend";
 import { prisma } from "@/lib/prisma";
 import { stripe } from "@/lib/stripe";
-import { FIREFOX_LIVE, TIERS, type TierId } from "@/lib/pricing";
+import { FIREFOX_LIVE, tierName, TIERS, type TierId } from "@/lib/pricing";
 
 export const isTier = (value: unknown): value is TierId =>
   TIERS.some((t) => t.id === value);
@@ -162,9 +162,7 @@ const browsersOf = (license: LicenseKey) =>
 const tierNameOf = (license: LicenseKey) =>
   license.grandfathered
     ? "Lifetime (v2 supporter)"
-    : isTier(license.tier)
-      ? tierOf(license.tier).name
-      : "Unlimited";
+    : tierName(license.tier) ?? "Unlimited";
 
 const STEPS = [
   "Open the focusmode extension.",

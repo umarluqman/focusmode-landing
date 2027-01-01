@@ -1,4 +1,4 @@
-export type TierId = "personal" | "plus" | "unlimited";
+export type TierId = "personal" | "unlimited";
 
 export type Tier = {
   id: TierId;
@@ -17,13 +17,6 @@ export const TIERS: Tier[] = [
     blurb: "One browser you live in.",
   },
   {
-    id: "plus",
-    name: "Plus",
-    browsers: 3,
-    price: 30,
-    blurb: "Work laptop, home desktop, and one more.",
-  },
-  {
     id: "unlimited",
     name: "Unlimited",
     browsers: null,
@@ -32,17 +25,28 @@ export const TIERS: Tier[] = [
   },
 ];
 
-export const SALE = {
-  name: "Black Friday",
-  code: "BRIGHTFRIDAY",
+const LEGACY_TIER_NAMES: Record<string, string> = { plus: "Plus" };
+export const tierName = (id: string | null | undefined) =>
+  TIERS.find((t) => t.id === id)?.name ?? (id ? LEGACY_TIER_NAMES[id] : undefined);
+
+export const SALE: {
+  name: string;
+  code: string;
+  percentOff: number;
+  start: Date;
+  end: Date | null;
+  endLabel: string | null;
+} = {
+  name: "Special offer",
+  code: "BRIGHTDAY",
   percentOff: 50,
-  start: new Date("2026-11-16T00:00:00-08:00"),
-  end: new Date("2026-12-15T23:59:59-08:00"),
-  endLabel: "Dec 15",
+  start: new Date("2026-12-31T00:00:00Z"),
+  end: null,
+  endLabel: null,
 };
 
 export const isSaleActive = (now = new Date()) =>
-  now >= SALE.start && now <= SALE.end;
+  now >= SALE.start && (SALE.end === null || now <= SALE.end);
 
 export const priceOf = (tier: Tier, sale: boolean) =>
   sale ? (tier.price * (100 - SALE.percentOff)) / 100 : tier.price;

@@ -131,7 +131,7 @@ function Hero({
         </div>
         <p className="mt-4 text-sm text-muted-foreground">
           One payment, yours for life. 14-day refund.
-          {sale && (
+          {sale && SALE.endLabel && (
             <>
               {" "}
               Sale ends <span className="font-semibold text-foreground">{SALE.endLabel}</span>.
@@ -256,7 +256,8 @@ function Offer({ sale }: { sale: boolean }) {
         <div className="max-w-2xl">
           {sale && (
             <p className="text-sm font-semibold text-orange-ink">
-              {SALE.name} · code {SALE.code} · ends {SALE.endLabel}
+              {SALE.name} · code {SALE.code}
+              {SALE.endLabel && ` · ends ${SALE.endLabel}`}
             </p>
           )}
           <h2 className="mt-3 text-[clamp(2rem,4.5vw,3.2rem)] leading-[1.02]">
@@ -267,9 +268,9 @@ function Offer({ sale }: { sale: boolean }) {
           </p>
         </div>
 
-        <div className="mt-12 grid gap-4 md:grid-cols-3">
+        <div className="mt-12 grid gap-4 md:grid-cols-2">
           {TIERS.map((t) => {
-            const featured = t.id === "plus";
+            const featured = t.id === "unlimited";
             return (
               <article
                 key={t.id}

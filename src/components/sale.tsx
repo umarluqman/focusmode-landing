@@ -28,7 +28,7 @@ export function SaleBanner({ initial }: { initial: boolean }) {
           <span className="mr-1.5 inline-block size-1.5 -translate-y-px rounded-full bg-orange align-middle" />
           {SALE.name}: {SALE.percentOff}% off lifetime Pro with code {SALE.code}
         </span>
-        <span className="opacity-80">Ends {SALE.endLabel}</span>
+        {SALE.endLabel && <span className="opacity-80">Ends {SALE.endLabel}</span>}
         <span className="font-semibold text-orange underline-offset-4 group-hover:underline">
           See prices
         </span>

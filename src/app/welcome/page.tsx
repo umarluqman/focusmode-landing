@@ -77,7 +77,8 @@ export default function Welcome() {
           <p className="text-sm font-semibold text-orange-ink">
             {sale ? (
               <>
-                {SALE.name} · {SALE.percentOff}% off with code {SALE.code} · ends {SALE.endLabel}
+                {SALE.name} · {SALE.percentOff}% off with code {SALE.code}
+                {SALE.endLabel && ` · ends ${SALE.endLabel}`}
               </>
             ) : (
               "When you want more"

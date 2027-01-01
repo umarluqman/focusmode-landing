@@ -52,12 +52,14 @@ async function main() {
       name: `${SALE.name} ${SALE.percentOff}% off`,
       percent_off: SALE.percentOff,
       duration: "once",
-      redeem_by: Math.floor(SALE.end.getTime() / 1000),
+      ...(SALE.end && { redeem_by: Math.floor(SALE.end.getTime() / 1000) }),
       applies_to: { products: productIds },
     });
     console.log(`created coupon ${SALE.code}`);
   } else {
-    console.log(`would create coupon ${SALE.code}: ${SALE.percentOff}% off until ${SALE.end.toISOString()}`);
+    console.log(
+      `would create coupon ${SALE.code}: ${SALE.percentOff}% off${SALE.end ? ` until ${SALE.end.toISOString()}` : ""}`
+    );
   }
 
   const { data: codes } = await stripe.promotionCodes.list({ code: SALE.code });
@@ -67,7 +69,7 @@ async function main() {
     await stripe.promotionCodes.create({
       coupon: SALE.code,
       code: SALE.code,
-      expires_at: Math.floor(SALE.end.getTime() / 1000),
+      ...(SALE.end && { expires_at: Math.floor(SALE.end.getTime() / 1000) }),
     });
     console.log(`created promo code ${SALE.code}`);
   } else {

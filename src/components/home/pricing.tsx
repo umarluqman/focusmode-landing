@@ -47,14 +47,16 @@ export function Pricing({
           {sale && (
             <div className="self-start rounded-2xl bg-primary px-4 py-3 text-sm text-primary-foreground lg:self-auto">
               <p className="font-semibold">{SALE.name}: {SALE.percentOff}% off with code {SALE.code}</p>
-              <p className="opacity-80">
-                Ends {SALE.endLabel}
-              </p>
+              {SALE.endLabel && (
+                <p className="opacity-80">
+                  Ends {SALE.endLabel}
+                </p>
+              )}
             </div>
           )}
         </div>
 
-        <div className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-12 grid gap-4 md:grid-cols-3">
           <article className="flex flex-col rounded-[20px] border border-border p-6">
             <h3 className="text-lg">Free</h3>
             <p className="mt-1 text-sm text-muted-foreground">Forever, on any browser.</p>
@@ -74,7 +76,7 @@ export function Pricing({
           </article>
 
           {TIERS.map((t) => {
-            const featured = t.id === "plus";
+            const featured = t.id === "unlimited";
             const price = priceOf(t, sale);
             return (
               <article

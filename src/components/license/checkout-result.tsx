@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
-import { CHROME_STORE_URL, TIERS } from "@/lib/pricing";
+import { CHROME_STORE_URL, tierName } from "@/lib/pricing";
 import { LicenseKey } from "./license-key";
 
 type Result = {
@@ -76,7 +76,7 @@ export function CheckoutResult() {
     );
   }
 
-  const tier = TIERS.find((t) => t.id === result.tier);
+  const name = tierName(result.tier);
   const seats =
     result.maxActivations === null
       ? "unlimited browsers"
@@ -86,7 +86,7 @@ export function CheckoutResult() {
     <div className="space-y-10">
       <div className="space-y-4">
         <p className="text-sm font-semibold text-orange-ink">
-          focusmode Pro{tier && ` ${tier.name}`} · {seats}
+          focusmode Pro{name && ` ${name}`} · {seats}
         </p>
         <h1 className="text-[clamp(2rem,5vw,3rem)] leading-[1.05]">
           You&apos;re Pro for life.
